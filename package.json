@@ -1,9 +1,9 @@
 {
-  "name": "weather-pro-app",
+  "name": "weatherapp",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://mukeshchettyd.github.io/weather-pro-app",
+  "homepage": "https://mukeshchettyd.github.io/weatherapp",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
