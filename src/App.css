@@ -394,12 +394,62 @@
   border: 1px dashed var(--glass-border);
 }
 
-.footer-credits {
-  margin-top: auto;
-  padding: 2rem 0;
-  text-align: center;
-  color: var(--text-dim);
+.world-weather-section {
+  margin-top: 3rem;
+}
+
+.world-weather-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.world-card {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.world-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+}
+
+.world-card-info h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.world-card-info span {
   font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.world-card-temp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.world-card-temp img {
+  width: 50px;
+  height: 50px;
+}
+
+.world-card-temp .temp {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Outfit';
 }
 
 @media (max-width: 768px) {

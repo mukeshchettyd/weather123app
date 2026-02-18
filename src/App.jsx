@@ -13,6 +13,20 @@ function App() {
   const [view, setView] = useState('current'); // 'current' or 'history'
   const [historyData, setHistoryData] = useState(null);
   const [historyDate, setHistoryDate] = useState(new Date().toISOString().split('T')[0]);
+  const [worldCities, setWorldCities] = useState([]);
+
+  const GLOBAL_CITIES = ['New York', 'London', 'Tokyo', 'Paris', 'Sydney', 'Dubai'];
+
+  const fetchWorldWeather = async () => {
+    try {
+      const results = await Promise.all(
+        GLOBAL_CITIES.map(city => getWeatherData(city))
+      );
+      setWorldCities(results);
+    } catch (err) {
+      console.error('Failed to fetch world weather', err);
+    }
+  };
 
   const fetchWeather = async (city) => {
     setLoading(true);
@@ -56,8 +70,24 @@ function App() {
   };
 
   useEffect(() => {
-    // Default city
-    fetchWeather('London');
+    // Try to get user's current location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          fetchWeather(`${latitude},${longitude}`);
+        },
+        () => {
+          // Fallback to default city if permission denied or error
+          fetchWeather('London');
+        }
+      );
+    } else {
+      // Fallback if geolocation not supported
+      fetchWeather('London');
+    }
+
+    fetchWorldWeather();
   }, []);
 
   return (
@@ -214,6 +244,28 @@ function App() {
                           <div className="temps">
                             <span className="max">{Math.round(day.day.maxtemp_c)}°</span>
                             <span className="min">{Math.round(day.day.mintemp_c)}°</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="world-weather-section">
+                    <h3>Global Weather Hub</h3>
+                    <div className="world-grid">
+                      {worldCities.map((cityData, idx) => (
+                        <div
+                          key={idx}
+                          className="world-card glass-card"
+                          onClick={() => fetchWeather(cityData.location.name)}
+                        >
+                          <div className="world-card-info">
+                            <h4>{cityData.location.name}</h4>
+                            <span>{cityData.location.country}</span>
+                          </div>
+                          <div className="world-card-temp">
+                            <img src={cityData.current.condition.icon} alt="weather" />
+                            <span className="temp">{Math.round(cityData.current.temp_c)}°</span>
                           </div>
                         </div>
                       ))}
