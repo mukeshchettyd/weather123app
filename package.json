@@ -1,9 +1,9 @@
 {
-  "name": "weatherapp",
+  "name": "weather123app",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://mukeshchettyd.github.io/weatherapp",
+  "homepage": "https://mukeshchettyd.github.io/weather123app",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
